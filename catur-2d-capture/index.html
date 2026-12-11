@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151e1b">
+  <title>Catur 2D</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="bot.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Catur <em>2D</em></h1>
+    <p>Lawan bot atau main berdua</p>
+  </header>
+  <div class="layout">
+    <section class="play" aria-label="Permainan catur">
+      <div id="status" class="status" role="status"></div>
+      <div id="board" class="board" aria-label="Papan catur"></div>
+      <p class="hint">Pilih buah, kemudian pilih petak yang ditanda.</p>
+    </section>
+    <aside>
+      <div class="settings">
+        <label>Mod permainan
+          <select id="mode">
+            <option value="bot">Lawan bot</option>
+            <option value="local">Dua pemain</option>
+          </select>
+        </label>
+        <label id="difficulty-setting">Tahap bot
+          <select id="difficulty">
+            <option value="1">Mudah</option>
+            <option value="2" selected>Sederhana</option>
+            <option value="3">Sukar</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button id="reset" class="primary">Main baru</button>
+        <button id="flip">Pusing papan</button>
+        <button id="undo" title="Ctrl+Z / ⌘Z" aria-keyshortcuts="Control+Z Meta+Z">Undur</button>
+        <button id="draw" hidden>Tuntut seri</button>
+      </div>
+      <h2>Rekod gerakan</h2>
+      <p id="empty">Gerakan pertama akan muncul di sini.</p>
+      <ol id="history"></ol>
+    </aside>
+  </div>
+</main>
+<dialog id="promotion" aria-labelledby="promotion-title">
+  <h2 id="promotion-title">Naik taraf pawn</h2>
+  <div id="choices" class="choices"></div>
+  <form method="dialog"><button>Batal</button></form>
+</dialog>
+</body>
+</html>
